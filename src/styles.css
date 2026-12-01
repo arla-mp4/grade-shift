@@ -10,3 +10,483 @@
 @media(max-width:1100px){.page-content{padding:28px 25px}.topbar{padding:0 25px}.stats-grid{grid-template-columns:repeat(2,1fr)}.hero-orbit{margin-right:15px;transform:scale(.85)}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .25s;width:270px}.sidebar.sidebar-open{transform:translateX(0);box-shadow:20px 0 60px #0009}.mobile-menu,.mobile-close{display:grid;place-items:center;background:none;border:0;color:#ddd}.mobile-close{margin-left:auto}.brand{padding-bottom:25px}.main-area{margin-left:0}.topbar{height:58px;padding:0 17px}.mobile-menu{padding:4px}.breadcrumb{margin-right:auto;margin-left:12px}.system-status{display:none}.page-content{padding:25px 16px}.page-title-row{align-items:flex-start;gap:12px}.page-title-row h1{font-size:25px}.date-chip{font-size:8px;white-space:nowrap;padding:7px}.hero-panel{padding:25px 22px;min-height:250px}.hero-copy h2{font-size:34px}.hero-orbit{position:absolute;right:-70px;opacity:.25;transform:scale(.8)}.hero-copy{max-width:100%}.hero-copy p{max-width:300px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:13px;min-height:132px}.stat-card>strong{font-size:22px}.content-grid,.simulator-grid{grid-template-columns:1fr}.scenario-grid{grid-template-columns:1fr}.scenario-card{padding:19px}.weight-grid,.profile-grid{grid-template-columns:repeat(2,1fr)}.retake-grid{grid-template-columns:1fr 1fr}.retake-result{grid-column:1/-1}.intro-row{align-items:flex-start;flex-direction:column}.intro-row h2{font-size:22px}.course-row{gap:9px;padding:12px}.course-symbol{display:none}.course-info strong{font-size:11px}.course-grade{min-width:54px}.compact{font-size:9px;padding:7px}.complete-toggle{width:28px;height:28px}.recovery-hero{padding:21px}.recovery-number{font-size:35px}.recovery-icon{width:59px;height:59px}.app-footer{gap:10px;line-height:1.5;flex-wrap:wrap}.section-heading h3{font-size:15px}.hero-actions{gap:8px}.hero-actions .button{font-size:10px;padding:9px}.date-chip{display:none}}
 @media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.stat-card>span{font-size:9px}.stat-card>strong{font-size:20px}.retake-grid{grid-template-columns:1fr}.retake-result{grid-column:auto}.course-row{flex-wrap:wrap}.course-info{min-width:120px}}
+
+
+/* ========================================
+   CM / GRADE//SHIFT
+   Interface refinement: handcrafted pass
+   Keep the existing visual direction; remove
+   template-like effects and tighten details.
+======================================== */
+
+:root {
+  --bg: #0b0c13;
+  --panel: #12131d;
+  --panel2: #171824;
+  --line: #2a2b39;
+  --muted: #9292a5;
+  --text: #f1eff7;
+}
+
+body {
+  background:
+    linear-gradient(90deg, transparent 49px, #ffffff05 50px, transparent 51px),
+    var(--bg);
+  background-size: 100% 100%;
+}
+
+.sidebar {
+  background: #0d0e16;
+  border-right-color: #30303b;
+  padding-top: 24px;
+}
+
+.brand {
+  gap: 12px;
+  padding-bottom: 30px;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  border-radius: 7px;
+  background: #c47fe9;
+  box-shadow: none;
+  transform: none;
+  letter-spacing: -1px;
+}
+
+.brand strong {
+  letter-spacing: .15px;
+}
+
+.brand small,
+.workspace-label,
+.eyebrow,
+.system-status,
+.live-label,
+.date-chip,
+.tiny-chip,
+.app-footer {
+  letter-spacing: .8px;
+}
+
+.nav-item {
+  height: 42px;
+  border-radius: 5px;
+  gap: 11px;
+  font-size: 12px;
+}
+
+.nav-item.active {
+  background: #1b1925;
+  border-color: #393044;
+  color: #f4e9ff;
+}
+
+.nav-item.active svg {
+  color: #d09af0;
+}
+
+.nav-indicator {
+  width: 2px;
+  height: 18px;
+  border-radius: 0;
+  background: #d09af0;
+}
+
+.sidebar-tip {
+  background: #15131d;
+  border: 1px solid #383040;
+  border-radius: 6px;
+}
+
+.sidebar-user {
+  border-top-color: #30303b;
+}
+
+.avatar,
+.top-avatar {
+  border-radius: 6px;
+  background: #282132;
+  border-color: #59456a;
+}
+
+.top-avatar {
+  border-radius: 50%;
+}
+
+.main-area {
+  background: transparent;
+}
+
+.topbar {
+  background: #0b0c13;
+  border-bottom-color: #30303b;
+}
+
+.page-content {
+  max-width: 1440px;
+  padding-top: 31px;
+}
+
+.page-title-row h1,
+.hero-copy h2,
+.section-heading h3,
+.panel-heading h3,
+.intro-row h2,
+.stat-card > strong,
+.goal-number,
+.scenario-grade,
+.recovery-number {
+  letter-spacing: -.45px;
+}
+
+.hero-panel {
+  min-height: 258px;
+  border: 1px solid #493754;
+  border-radius: 7px;
+  background:
+    linear-gradient(115deg, #1b1722 0%, #15141d 62%, #17131e 100%);
+  padding: 31px 35px;
+}
+
+.hero-copy h2 span {
+  background: none;
+  color: #d69be9;
+}
+
+.hero-copy p {
+  max-width: 410px;
+  color: #b2afbd;
+}
+
+.hero-grid {
+  opacity: .07;
+  background-size: 27px 27px;
+}
+
+.hero-orbit {
+  margin-right: 26px;
+}
+
+.orbit {
+  border-style: dashed;
+  border-color: #bd83ff48;
+}
+
+.orbit-two {
+  border-color: #ef7fbe35;
+}
+
+.orbit-core {
+  width: 82px;
+  height: 82px;
+  border-radius: 15px;
+  background: #c47fe9;
+  box-shadow: none;
+  transform: rotate(-4deg);
+}
+
+.orbit-tag {
+  border-radius: 3px;
+  background: #17141e;
+  border-color: #51405d;
+}
+
+.button {
+  border-radius: 5px;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.button-primary {
+  background: #c47fe9;
+  color: #170f1d;
+  box-shadow: none;
+}
+
+.button-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.button-ghost {
+  background: #171822;
+  border-color: #3a3b49;
+}
+
+.button-ghost:hover {
+  border-color: #a879c7;
+  background: #201c29;
+}
+
+.date-chip,
+.tiny-chip {
+  border-radius: 4px;
+  background: #151620;
+  border-color: #383946;
+}
+
+.section-heading {
+  margin-top: 2px;
+}
+
+.stat-card,
+.panel {
+  background: #12131d;
+  border-color: #30313e;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.stat-card {
+  min-height: 133px;
+  padding: 15px 16px;
+  position: relative;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: #bd83ff;
+  opacity: .7;
+}
+
+.stat-icon {
+  width: 27px;
+  height: 27px;
+  border-radius: 5px;
+  margin-bottom: 11px;
+}
+
+.stat-icon.purple,
+.stat-icon.pink,
+.stat-icon.blue,
+.stat-icon.orange {
+  background: transparent;
+}
+
+.stat-icon.purple { color: #c58ee8; }
+.stat-icon.pink { color: #ed8fbd; }
+.stat-icon.blue { color: #83bce8; }
+.stat-icon.orange { color: #e8ad7b; }
+
+.stat-card > strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.content-grid {
+  gap: 13px;
+}
+
+.panel {
+  padding: 19px;
+}
+
+.panel-heading {
+  align-items: flex-start;
+}
+
+.panel-heading h3 {
+  font-size: 14px;
+}
+
+.chart-panel {
+  min-height: 263px;
+}
+
+.goal-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 5px;
+  border-radius: 0;
+  background: #30303d;
+}
+
+.progress-fill {
+  border-radius: 0;
+  background: #c47fe9;
+}
+
+.course-list {
+  border: 1px solid #30313e;
+  border-radius: 6px;
+  background: #12131d;
+}
+
+.course-row {
+  padding: 12px 16px;
+  transition: background-color .14s ease;
+}
+
+.course-row:hover {
+  background: #191a26;
+}
+
+.course-row:last-child {
+  border-bottom: 0;
+}
+
+.course-symbol {
+  width: 31px;
+  height: 31px;
+  border-radius: 5px;
+  background: #211b2b;
+  color: #d09ae9;
+}
+
+.complete-toggle,
+.icon-button {
+  border-radius: 5px;
+  background: #171822;
+}
+
+.select-control,
+.text-input,
+.weight-grid input,
+.profile-grid input,
+.retake-grid input {
+  border-radius: 5px;
+  background: #0e0f17;
+  border-color: #383946;
+}
+
+.select-control:focus,
+.text-input:focus {
+  border-color: #bd83ff;
+  box-shadow: 0 0 0 2px #bd83ff16;
+}
+
+.slider-block {
+  margin-top: 21px;
+}
+
+.slider-label strong {
+  color: #d29be9;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-block input[type="range"] {
+  accent-color: #c47fe9;
+}
+
+.grade-ring {
+  background: conic-gradient(#c47fe9 var(--grade), #30303d 0);
+}
+
+.grade-ring:before {
+  background: #12131d;
+}
+
+.grade-ring span,
+.gpa-impact strong {
+  color: #d29be9;
+}
+
+.result-panel h3 {
+  letter-spacing: -.2px;
+}
+
+.result-metrics {
+  border-color: #30313e;
+}
+
+.scenario-card {
+  border-radius: 6px;
+  background: #12131d;
+}
+
+.scenario-card:before {
+  height: 1px;
+}
+
+.scenario-card h3 {
+  margin-top: 15px;
+}
+
+.scenario-grade {
+  font-variant-numeric: tabular-nums;
+}
+
+.scenario-divider {
+  background: #30313e;
+}
+
+.target-answer {
+  border-radius: 5px;
+  background: #191621;
+  border-color: #51405d;
+}
+
+.target-answer strong,
+.retake-result strong {
+  color: #d29be9;
+}
+
+.recovery-hero {
+  border-radius: 6px;
+  background: #191621;
+  border-color: #51405d;
+}
+
+.recovery-icon {
+  border-radius: 10px;
+  background: #241d2d;
+  transform: none;
+}
+
+.retake-result {
+  border-radius: 5px;
+  background: #171822;
+  border-color: #383946;
+}
+
+.modal {
+  border-radius: 7px;
+  background: #151620;
+  border-color: #51405d;
+  box-shadow: 0 18px 55px #0008;
+}
+
+input,
+select,
+button {
+  accent-color: #c47fe9;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #d29be9;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  body {
+    background: var(--bg);
+  }
+
+  .hero-panel {
+    border-radius: 6px;
+    padding: 23px 20px;
+  }
+
+  .hero-orbit {
+    opacity: .18;
+  }
+
+  .stat-card {
+    min-height: 126px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
