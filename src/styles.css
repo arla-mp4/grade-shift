@@ -579,3 +579,37 @@ body, button, input, select {
     font-size: 32px;
   }
 }
+
+
+/* CM: Keep text readable on the dark interface, including native fields and chart labels. */
+body {
+  color: var(--text);
+}
+
+input,
+select,
+textarea,
+option {
+  color: var(--text);
+}
+
+.weight-grid input,
+.profile-grid input,
+.retake-grid input {
+  color: var(--text);
+}
+
+.recharts-cartesian-axis-tick-value,
+.recharts-label,
+.recharts-text {
+  fill: #aaa9ba;
+}
+
+.recharts-tooltip-wrapper {
+  color: var(--text);
+}
+
+::placeholder {
+  color: #858598;
+  opacity: 1;
+}
